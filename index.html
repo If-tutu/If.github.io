@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>If</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0a;
+  --text: #f0f0f0;
+  --dim: #888;
+  --line: #1e1e1e;
+  --accent: #c8ff00;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── GRID OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LAYOUT ── */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 40px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a {
+  font-size: 0.75rem;
+  color: var(--dim);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav a:hover { color: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 0 60px;
+}
+
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: var(--dim);
+}
+
+.hero-name {
+  font-size: clamp(5rem, 16vw, 12rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  margin-bottom: 48px;
+}
+
+.hero-name span {
+  color: var(--accent);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.hero-bio {
+  font-size: 0.85rem;
+  color: var(--dim);
+  line-height: 1.8;
+  max-width: 280px;
+}
+
+.hero-bio strong {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid var(--text);
+  color: var(--text);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+/* ── SKILLS ROW ── */
+.skills-row {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  margin: 0 0 60px;
+}
+
+.skill-item {
+  flex: 1;
+  min-width: 150px;
+  padding: 20px 24px;
+  border-right: 1px solid var(--line);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.skill-item:last-child { border-right: none; }
+.skill-item:hover { color: var(--text); background: var(--line); }
+
+.skill-item .num {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-left {
+  font-size: 0.7rem;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 0.7rem;
+  color: #aaa;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* ── STATUS DOT ── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── FADE IN ── */
+[data-fade] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-fade].show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .page { padding: 28px 24px; }
+  .hero-name { font-size: clamp(4rem, 22vw, 6rem); margin-bottom: 32px; }
+  .skills-row { flex-wrap: wrap; }
+  .skill-item { min-width: 50%; flex: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header data-fade>
+    <div class="logo">If.</div>
+    <nav>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-eyebrow" data-fade style="transition-delay:.1s">
+      &nbsp;
+    </div>
+
+    <h1 class="hero-name" data-fade style="transition-delay:.2s">
+      Hi,<br>I'm <span>If.</span>
+    </h1>
+
+    <div class="hero-bottom" data-fade style="transition-delay:.3s">
+      <p class="hero-bio">
+        Student · <strong>Sanya University</strong><br>
+        Major · <strong>Medical Lab Technology</strong><br>
+        Into AI tools, design & health science.
+      </p>
+      <a href="#contact" class="cta">Get in touch →</a>
+    </div>
+  </main>
+
+  <!-- SKILLS -->
+  <div id="skills" class="skills-row" data-fade style="transition-delay:.4s">
+    <div class="skill-item">
+      <span class="num">🔬</span>
+      Lab Science
+    </div>
+    <div class="skill-item">
+      <span class="num">🤖</span>
+      AI Explorer
+    </div>
+    <div class="skill-item">
+      <span class="num">🌐</span>
+      English
+    </div>
+    <div class="skill-item">
+      <span class="num">📷</span>
+      Photography
+    </div>
+    <div class="skill-item">
+      <span class="num">✈️</span>
+      Travel
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact" data-fade style="transition-delay:.5s">
+    <div class="footer-left">
+      <div class="status">
+        <span class="dot"></span>
+        Available to connect
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">WeChat: If_cccheng</a>
+      <a href="mailto:If19333971855@gmail.com">Email</a>
+      <a href="tel:+8619333971855">TEL</a>
+      <a href="https://instagram.com/if_d_cheng">Instagram</a>
+      <a href="https://x.com/Tutuwouldknow">X</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const els = document.querySelectorAll('[data-fade]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+  // Trigger immediately for above-fold
+  setTimeout(() => els.forEach(el => el.classList.add('show')), 50);
+</script>
+</body>
+</html>
